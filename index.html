@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hearlink - Speech Assist</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"></script>
+</head>
+<body>
+    <!-- Header with just logo -->
+    <header class="header">
+        <div class="container">
+            <a href="#" class="logo">
+                <div class="logo-glow"></div>
+                <span class="logo-text">Hearlink</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Speech Assist Section -->
+    <section class="speech-assist" id="speech-assist">
+        <div class="blue-background">
+            <div class="particles"></div>
+            <div class="glow-effect glow-blue"></div>
+            <div class="glow-effect glow-dark-blue"></div>
+        </div>
+        <div class="container">
+            <h2 class="section-title">Speech Assist for Deaf Students</h2>
+            <p class="section-subtitle">Empower classroom communication with real-time transcription and multilingual support.</p>
+
+            <div class="speech-assist-layout">
+                <!-- Main Area -->
+                <div class="main-area">
+                    <!-- Live Transcription -->
+                    <div class="speech-assist-card transcription-card" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-perspective="1000">
+                        <div class="card-header">
+                            <h3>Live Transcription</h3>
+                            <button id="play-btn" class="btn btn-icon" title="Play Transcription">
+                                <span class="play-icon">🔊</span>
+                            </button>
+                        </div>
+                        <div class="transcription-content">
+                            <p id="transcription-text">Speak to see the transcription here...</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Features Card (New Addition) -->
+                    <div class="speech-assist-card features-card" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-perspective="1000">
+                        <div class="card-header">
+                            <h3>Key Features</h3>
+                        </div>
+                        <div class="features-grid">
+                            <div class="feature-item">
+                                <div class="feature-icon">🎯</div>
+                                <h4 class="feature-title">High Accuracy</h4>
+                                <p class="feature-desc">Advanced speech recognition for precise transcription in real-time.</p>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">🌐</div>
+                                <h4 class="feature-title">Multilingual</h4>
+                                <p class="feature-desc">Support for 15+ languages to help diverse classrooms.</p>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">⚡</div>
+                                <h4 class="feature-title">Zero Latency</h4>
+                                <p class="feature-desc">Instant transcription for seamless classroom participation.</p>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">📱</div>
+                                <h4 class="feature-title">Cross Platform</h4>
+                                <p class="feature-desc">Works on all devices with no additional software required.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="sidebar">
+                    <!-- Controls -->
+                    <div class="speech-assist-card control-card" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-perspective="1000">
+                        <div class="card-header">
+                            <h3>Controls</h3>
+                        </div>
+                        <div class="language-select">
+                            <label for="language">Language</label>
+                            <select id="language">
+                                <option value="en-US">English (US)</option>
+                                <option value="en-GB">English (UK)</option>
+                                <option value="hi-IN">Hindi (India)</option>
+                                <option value="es-ES">Spanish (Spain)</option>
+                                <option value="fr-FR">French (France)</option>
+                                <option value="de-DE">German (Germany)</option>
+                                <option value="it-IT">Italian (Italy)</option>
+                                <option value="zh-CN">Chinese (Mandarin)</option>
+                                <option value="ja-JP">Japanese (Japan)</option>
+                                <option value="ko-KR">Korean (South Korea)</option>
+                                <option value="pt-BR">Portuguese (Brazil)</option>
+                                <option value="ru-RU">Russian (Russia)</option>
+                                <option value="ar-SA">Arabic (Saudi Arabia)</option>
+                                <option value="bn-IN">Bengali (India)</option>
+                                <option value="ta-IN">Tamil (India)</option>
+                            </select>
+                        </div>
+                        <div class="voice-input">
+                            <button id="record-btn" class="btn btn-primary">
+                                <span class="mic-icon">🎙️</span> Start Recording
+                            </button>
+                            <div class="recording-indicator" id="recording-indicator"></div>
+                        </div>
+                        <div class="playback-controls">
+                            <div class="control-item">
+                                <label for="speech-rate">Speed</label>
+                                <input type="range" id="speech-rate" min="0.5" max="2" step="0.1" value="1">
+                            </div>
+                            <div class="control-item">
+                                <label for="speech-volume">Volume</label>
+                                <input type="range" id="speech-volume" min="0" max="1" step="0.1" value="1">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Transcription History -->
+                    <div class="speech-assist-card history-card" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-perspective="1000">
+                        <div class="card-header">
+                            <h3>Transcription History</h3>
+                        </div>
+                        <div class="history-content">
+                            <ul id="history-list"></ul>
+                        </div>
+                        <button id="clear-history" class="btn btn-secondary">Clear History</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
